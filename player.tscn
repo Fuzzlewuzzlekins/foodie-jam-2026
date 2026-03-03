@@ -1,0 +1,111 @@
+[gd_scene load_steps=22 format=3 uid="uid://df04fbtir6ijo"]
+
+[ext_resource type="Script" uid="uid://w27y1816h4ik" path="res://player.gd" id="1_pylmc"]
+[ext_resource type="Texture2D" uid="uid://43akx4yhgfam" path="res://sprites/melissa_f_idle_base.png" id="1_q13i1"]
+[ext_resource type="Texture2D" uid="uid://dfgx0kyqtk31a" path="res://sprites/melissa_f_walk_base0001.png" id="2_pylmc"]
+[ext_resource type="Texture2D" uid="uid://lfyvnfo5xylg" path="res://sprites/melissa_f_walk_base0002.png" id="3_pbfsw"]
+[ext_resource type="Texture2D" uid="uid://ryy6y3fp6l1a" path="res://sprites/melissa_f_walk_base0003.png" id="4_5tmop"]
+[ext_resource type="Texture2D" uid="uid://dfa4wiljd5kx8" path="res://sprites/melissa_f_walk_base0004.png" id="5_7ahtn"]
+[ext_resource type="Texture2D" uid="uid://b5ramg73gqtas" path="res://sprites/melissa_f_walk_base0005.png" id="6_7lmhl"]
+[ext_resource type="Texture2D" uid="uid://l4pa0crg0seu" path="res://sprites/melissa_f_walk_base0006.png" id="7_dx0e4"]
+[ext_resource type="Texture2D" uid="uid://d0lppqj1vjqk8" path="res://sprites/melissa_f_walk_base0007.png" id="8_jm5j8"]
+[ext_resource type="Texture2D" uid="uid://d1ly16jvfpdcn" path="res://sprites/melissa_f_walk_base0008.png" id="9_7hik5"]
+[ext_resource type="Texture2D" uid="uid://dxkkjqcm68nj3" path="res://sprites/melissa_r_idle_base.png" id="10_qtqh7"]
+[ext_resource type="Texture2D" uid="uid://y1gwvlvtftkv" path="res://sprites/melissa_r_walk_base0001.png" id="11_2wuci"]
+[ext_resource type="Texture2D" uid="uid://dow2mii7ftny7" path="res://sprites/melissa_r_walk_base0002.png" id="12_iruf7"]
+[ext_resource type="Texture2D" uid="uid://ggb8g5rsi6ym" path="res://sprites/melissa_r_walk_base0003.png" id="13_j5n4i"]
+[ext_resource type="Texture2D" uid="uid://kq6woh6wb1ut" path="res://sprites/melissa_r_walk_base0004.png" id="14_634y6"]
+[ext_resource type="Texture2D" uid="uid://chkcvnmxcj2tu" path="res://sprites/melissa_r_walk_base0005.png" id="15_efrwb"]
+[ext_resource type="Texture2D" uid="uid://dvth2abr3wg72" path="res://sprites/melissa_r_walk_base0006.png" id="16_hiqhm"]
+[ext_resource type="Texture2D" uid="uid://bwa1dsic26gtd" path="res://sprites/melissa_r_walk_base0007.png" id="17_tkwlq"]
+[ext_resource type="Texture2D" uid="uid://dxhfym2knsko3" path="res://sprites/melissa_r_walk_base0008.png" id="18_hl5qd"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ek41f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_q13i1")
+}],
+"loop": true,
+"name": &"f_idle_base",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pylmc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_pbfsw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5tmop")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_7ahtn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_7lmhl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_dx0e4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_jm5j8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_7hik5")
+}],
+"loop": true,
+"name": &"f_walk_base",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_qtqh7")
+}],
+"loop": true,
+"name": &"r_idle_base",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_2wuci")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_iruf7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_j5n4i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_634y6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_efrwb")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_hiqhm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_tkwlq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_hl5qd")
+}],
+"loop": true,
+"name": &"r_walk_base",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_khis8"]
+size = Vector2(128, 304)
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_pylmc")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_ek41f")
+animation = &"f_idle_base"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_khis8")

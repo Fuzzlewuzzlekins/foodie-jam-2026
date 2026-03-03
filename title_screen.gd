@@ -10,8 +10,8 @@ func _ready() -> void:
 	# Start the cutscene
 	$UI/PhotoCredits.text = "Diego Delso, [url=http://delso.photo/]delso.photo[/url], License [url=https://creativecommons.org/licenses/by-sa/4.0/legalcode]CC BY-SA[/url]"
 	tween = get_tree().create_tween()
-	tween.tween_property($Camera2D, "position:y", -2180, 5.0)
-	tween.parallel().tween_property($UI/Fader, "modulate:a", 0.0, 1.0)
+	tween.tween_property($Camera2D, "position:y", -2180, 6.0)
+	tween.parallel().tween_property($UI/Fader, "modulate:a", 0.0, 2.0)
 	for i in range(4):
 		tween.tween_property($Camera2D, "offset:y", 2.0, 0.1)
 		tween.tween_property($Camera2D, "offset:y", 0.0, 0.1)
@@ -28,6 +28,7 @@ func show_main_menu() -> void:
 	tween.parallel().tween_callback($UI/MainMenu.show)
 	tween.parallel().tween_callback($UI/PhotoCredits.hide)
 	tween.tween_callback($UI/MainMenu/ButtonsContainer/StartButton.grab_focus)
+	tween.parallel().tween_callback($UI/Fader.hide)
 
 
 func _unhandled_key_input(_event: InputEvent) -> void:
@@ -48,6 +49,7 @@ func _on_options_button_pressed() -> void:
 
 
 func _on_quit_button_pressed() -> void:
+	$UI/Fader.show()
 	tween = get_tree().create_tween()
 	tween.tween_property($UI/Fader, "modulate:a", 1.0, 0.5)
 	tween.tween_callback(get_tree().quit)
